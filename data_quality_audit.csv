@@ -1,0 +1,11 @@
+area,issue,count,prevalence,decision,justification
+parcel_readings,Mixed date formats,1016,29.5%,repair,"All dates are parseable, so standardizing to ISO keeps the time series complete."
+parcel_readings,"Sensor status case, spacing, and sentinel values",477,13.8%,repair/flag,Normalize trusted states to OK/ERROR and keep missing-like values as UNKNOWN for monitoring.
+parcel_readings,Unknown sensor status,137,4.0%,flag,"Unknown health should not be silently trusted, but the weather context can still be useful."
+parcel_readings,Bad sensor status,246,7.1%,flag,Error rows are retained for traceability but excluded from NDVI analysis.
+parcel_readings,"NDVI outside valid range [-1, 1]",104,3.0%,flag/null,"Out-of-range NDVI is physically invalid, so it is nulled rather than clipped into a false value."
+parcel_readings,Duplicate parcel_id/date readings,8,0.2%,repair,Collapse to one row per parcel-date using mean measurements and the worst sensor status.
+join,Reading rows without parcel metadata,40,1.2%,drop,"Rows without crop, mill, sowing date, and area cannot support the requested crop-level analysis."
+parcel_metadata,Metadata parcels without readings,3,10.7%,flag,Keep visible in the audit because missing telemetry is an operational coverage issue.
+parcel_metadata,Duplicate parcel metadata keys,0,0.0%,validate,"No duplicate metadata keys were found, so the join can remain many-readings-to-one-parcel."
+parcel_metadata,Invalid area or sowing date,0,0.0%,validate,No invalid area or sowing dates were found; these fields are still checked before joining.

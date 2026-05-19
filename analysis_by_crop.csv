@@ -1,0 +1,4 @@
+crop_type,mean_ndvi_before,mean_ndvi_after,n_parcels
+soybean,0.171,0.313,4
+sugarcane,0.177,0.336,19
+wheat,0.176,0.310,2
